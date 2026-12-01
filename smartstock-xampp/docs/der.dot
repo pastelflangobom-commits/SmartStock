@@ -1,0 +1,53 @@
+digraph DER {
+  graph [rankdir=LR, bgcolor="white", pad=0.4, nodesep=0.6, ranksep=1.1, fontname="Helvetica", label="SmartStock — Diagrama Entidade-Relacionamento (MySQL / XAMPP)", labelloc=t, fontsize=20];
+  node  [shape=plaintext, fontname="Helvetica", fontsize=12];
+  edge  [fontname="Helvetica", fontsize=11, color="#475569", arrowsize=0.8];
+
+  usuarios [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="6" color="#94a3b8">
+    <tr><td bgcolor="#1e3a8a" colspan="2"><font color="white"><b>usuarios</b></font></td></tr>
+    <tr><td align="left"><b>🔑 id</b></td><td align="left">INT AUTO_INCREMENT PK</td></tr>
+    <tr><td align="left">nome</td><td align="left">VARCHAR(100) NOT NULL</td></tr>
+    <tr><td align="left">email</td><td align="left">VARCHAR(150) UNIQUE</td></tr>
+    <tr><td align="left">senha_hash</td><td align="left">VARCHAR(100) (bcrypt)</td></tr>
+    <tr><td align="left">criado_em</td><td align="left">DATETIME</td></tr>
+  </table>>];
+
+  categorias [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="6" color="#94a3b8">
+    <tr><td bgcolor="#1e3a8a" colspan="2"><font color="white"><b>categorias</b></font></td></tr>
+    <tr><td align="left"><b>🔑 id</b></td><td align="left">INT AUTO_INCREMENT PK</td></tr>
+    <tr><td align="left">nome</td><td align="left">VARCHAR(60) UNIQUE</td></tr>
+  </table>>];
+
+  produtos [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="6" color="#94a3b8">
+    <tr><td bgcolor="#2563eb" colspan="2"><font color="white"><b>produtos</b></font></td></tr>
+    <tr><td align="left"><b>🔑 id</b></td><td align="left">INT AUTO_INCREMENT PK</td></tr>
+    <tr><td align="left">nome</td><td align="left">VARCHAR(120) NOT NULL</td></tr>
+    <tr><td align="left">descricao</td><td align="left">TEXT</td></tr>
+    <tr><td align="left"><i>categoria_id</i></td><td align="left">FK → categorias.id</td></tr>
+    <tr><td align="left">quantidade</td><td align="left">INT CHECK (≥ 0)</td></tr>
+    <tr><td align="left">estoque_minimo</td><td align="left">INT CHECK (≥ 0)</td></tr>
+    <tr><td align="left">preco</td><td align="left">DECIMAL(12,2) CHECK (&gt; 0)</td></tr>
+    <tr><td align="left">ativo</td><td align="left">TINYINT(1) (exclusão lógica)</td></tr>
+    <tr><td align="left">data_cadastro</td><td align="left">DATETIME</td></tr>
+    <tr><td align="left">atualizado_em</td><td align="left">DATETIME</td></tr>
+  </table>>];
+
+  movimentacoes [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="6" color="#94a3b8">
+    <tr><td bgcolor="#f97316" colspan="2"><font color="white"><b>movimentacoes</b></font></td></tr>
+    <tr><td align="left"><b>🔑 id</b></td><td align="left">INT AUTO_INCREMENT PK</td></tr>
+    <tr><td align="left"><i>produto_id</i></td><td align="left">FK → produtos.id</td></tr>
+    <tr><td align="left"><i>usuario_id</i></td><td align="left">FK → usuarios.id (opcional)</td></tr>
+    <tr><td align="left">tipo</td><td align="left">ENUM('ENTRADA','SAIDA')</td></tr>
+    <tr><td align="left">quantidade</td><td align="left">INT CHECK (&gt; 0)</td></tr>
+    <tr><td align="left">data</td><td align="left">DATETIME</td></tr>
+    <tr><td align="left">observacao</td><td align="left">VARCHAR(255)</td></tr>
+  </table>>];
+
+  categorias -> produtos       [label="1 : N\nclassifica", dir=both, arrowtail=tee, arrowhead=crow];
+  produtos -> movimentacoes    [label="1 : N\npossui", dir=both, arrowtail=tee, arrowhead=crow];
+  usuarios -> movimentacoes    [label="1 : N\nregistra", dir=both, arrowtail=odottee, arrowhead=crow, style=dashed];
+}
